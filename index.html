@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ключ — недвижимость и просмотры</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f2;
+      color: #252820;
+    }
+    header {
+      background: #fff;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+    }
+    .logo { font-size: 27px; font-weight: bold; color: #285b45; }
+    nav a { margin-left: 24px; color: #333; text-decoration: none; }
+    .hero { padding: 55px 7%; background: #e6eee8; }
+    .hero h1 { font-size: clamp(30px,5vw,52px); max-width: 650px; margin: 0 0 15px; }
+    .hero p { font-size: 18px; color: #59665d; }
+    main { padding: 40px 7%; }
+    .section-title { font-size: 28px; margin-bottom: 25px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px #0000000a;
+    }
+    .card img { width: 100%; height: 210px; object-fit: cover; }
+    .card-content { padding: 20px; }
+    .price { font-size: 23px; font-weight: bold; color: #285b45; }
+    .muted { color: #777; }
+    button {
+      border: 0;
+      border-radius: 9px;
+      background: #285b45;
+      color: white;
+      padding: 13px 19px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    button:hover { background: #194331; }
+    .admin { background: white; border-radius: 16px; padding: 25px; margin-top: 45px; }
+    .booking {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0009;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+    }
+    .booking-box {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 430px;
+    }
+    input, select {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .close { float: right; background: #eee; color: #333; }
+    .request {
+      padding: 14px;
+      background: #f5f5f2;
+      border-radius: 9px;
+      margin: 10px 0;
+    }
+    footer { text-align: center; padding: 30px; color: #777; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">КЛЮЧ.</div>
+  <nav>
+    <a href="#objects">Квартиры</a>
+    <a href="#admin">Для риелтора</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Найдите квартиру. Запишитесь на просмотр.</h1>
+  <p>Выбирайте удобное время без звонков и долгой переписки.</p>
+</section>
+
+<main>
+  <h2 class="section-title" id="objects">Подобрали для вас</h2>
+  <div class="cards" id="cards"></div>
+
+  <section class="admin" id="admin">
+    <h2>Панель риелтора</h2>
+    <p class="muted">Заявки на просмотр недвижимости</p>
+    <div id="requests">Пока заявок нет.</div>
+  </section>
+</main>
+
+<div class="booking" id="booking">
+  <div class="booking-box">
+    <button class="close" onclick="closeBooking()">Закрыть</button>
+    <h2>Запись на просмотр</h2>
+    <p id="selectedObject"></p>
+    <form id="bookingForm">
+      <label>Ваше имя</label>
+      <input id="name" required placeholder="Иван">
+      <label>Телефон</label>
+      <input id="phone" required type="tel" placeholder="+7 900 000-00-00">
+      <label>Дата просмотра</label>
+      <input id="date" required type="date">
+      <label>Время</label>
+      <select id="time">
+        <option>10:00</option>
+        <option>12:00</option>
+        <option>14:00</option>
+        <option>16:00</option>
+        <option>18:00</option>
+      </select>
+      <button type="submit">Подтвердить запись</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const objects = [
+  {
+    id: 1,
+    title: "Уютная квартира в центре",
+    address: "Москва, ул. Тверская, 12",
+    price: "12 500 000 ₽",
+    rooms: "2 комнаты · 54 м²",
+    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+  },
+  {
+    id: 2,
+    title: "Светлая квартира с видом",
+    address: "Москва, Ленинский проспект, 45",
+    price: "9 800 000 ₽",
+    rooms: "1 комната · 42 м²",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+  },
+  {
+    id: 3,
+    title: "Современная семейная квартира",
+    address: "Москва, ул. Новая, 8",
+    price: "16 900 000 ₽",
+    rooms: "3 комнаты · 78 м²",
+    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
+  }
+];
+
+let selected = null;
+let requests = JSON.parse(localStorage.getItem("kluchRequests") || "[]");
+
+function renderObjects() {
+  document.getElementById("cards").innerHTML = objects.map(o => `
+    <article class="card">
+      <img src="${o.image}" alt="Интерьер квартиры">
+      <div class="card-content">
+        <div class="price">${o.price}</div>
+        <h3>${o.title}</h3>
+        <p class="muted">${o.address}</p>
+        <p>${o.rooms}</p>
+        <button onclick="openBooking(${o.id})">Записаться на просмотр</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function openBooking(id) {
+  selected = objects.find(o => o.id === id);
+  document.getElementById("selectedObject").textContent = selected.title;
+  document.getElementById("booking").style.display = "flex";
+}
+
+function closeBooking() {
+  document.getElementById("booking").style.display = "none";
+}
+
+document.getElementById("date").min = new Date().toISOString().split("T")[0];
+
+document.getElementById("bookingForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const request = {
+    id: Date.now(),
+    object: selected.title,
+    name: document.getElementById("name").value,
+    phone: document.getElementById("phone").value,
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    status: "Новая заявка"
+  };
+
+  requests.push(request);
+  localStorage.setItem("kluchRequests", JSON.stringify(requests));
+
+  alert("Вы записаны на просмотр! Заявка принята.");
+  e.target.reset();
+  closeBooking();
+  renderRequests();
+});
+
+function renderRequests() {
+  const el = document.getElementById("requests");
+  if (!requests.length) {
+    el.textContent = "Пока заявок нет.";
+    return;
+  }
+
+  el.innerHTML = requests.map(r => `
+    <div class="request">
+      <strong>${r.object}</strong><br>
+      Клиент: ${r.name}<br>
+      Телефон: ${r.phone}<br>
+      Дата: ${r.date}, ${r.time}<br>
+      Статус: ${r.status}
+    </div>
+  `).join("");
+}
+
+renderObjects();
+renderRequests();
+</script>
+<footer>КЛЮЧ. — сервис удобного просмотра недвижимости</footer>
+</body>
+</html>
