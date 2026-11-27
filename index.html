@@ -2,244 +2,183 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ключ — недвижимость и просмотры</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5f2;
-      color: #252820;
-    }
-    header {
-      background: #fff;
-      padding: 20px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #eee;
-    }
-    .logo { font-size: 27px; font-weight: bold; color: #285b45; }
-    nav a { margin-left: 24px; color: #333; text-decoration: none; }
-    .hero { padding: 55px 7%; background: #e6eee8; }
-    .hero h1 { font-size: clamp(30px,5vw,52px); max-width: 650px; margin: 0 0 15px; }
-    .hero p { font-size: 18px; color: #59665d; }
-    main { padding: 40px 7%; }
-    .section-title { font-size: 28px; margin-bottom: 25px; }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
-      gap: 24px;
-    }
-    .card {
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 5px 20px #0000000a;
-    }
-    .card img { width: 100%; height: 210px; object-fit: cover; }
-    .card-content { padding: 20px; }
-    .price { font-size: 23px; font-weight: bold; color: #285b45; }
-    .muted { color: #777; }
-    button {
-      border: 0;
-      border-radius: 9px;
-      background: #285b45;
-      color: white;
-      padding: 13px 19px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-    button:hover { background: #194331; }
-    .admin { background: white; border-radius: 16px; padding: 25px; margin-top: 45px; }
-    .booking {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #0009;
-      justify-content: center;
-      align-items: center;
-      padding: 15px;
-    }
-    .booking-box {
-      background: white;
-      padding: 28px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 430px;
-    }
-    input, select {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0 16px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 15px;
-    }
-    .close { float: right; background: #eee; color: #333; }
-    .request {
-      padding: 14px;
-      background: #f5f5f2;
-      border-radius: 9px;
-      margin: 10px 0;
-    }
-    footer { text-align: center; padding: 30px; color: #777; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КЛЮЧ 2.0 — квартира под вашу жизнь</title>
+<style>
+:root{--ink:#172b28;--green:#174f43;--lime:#c9e7a2;--paper:#f5f4ee;--muted:#6e7b74;--white:#fff;--line:#e1e5dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--green);color:white;padding:24px max(5%,calc((100% - 1150px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--lime)}
+header small{color:#d6e6dc}
+.hero{max-width:1150px;margin:auto;padding:55px 22px 35px}
+.eyebrow{color:#55816d;text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(36px,6vw,65px);line-height:1.02;max-width:800px;margin:15px 0}
+h1 span{color:#59836a}
+.hero p{font-size:18px;color:var(--muted);max-width:650px;line-height:1.6}
+.wrap{max-width:1150px;margin:auto;padding:10px 22px 65px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:12px;padding:13px 18px;background:var(--green);color:white;font-weight:bold;cursor:pointer;font-size:14px}
+button:hover{opacity:.88}
+button.secondary{background:#e6eddf;color:var(--green)}
+button.light{background:white;color:var(--green);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #172b2809}
+.photo{height:205px;background:#dce5da;position:relative;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:14px;left:14px;background:var(--lime);color:var(--green);padding:7px 11px;border-radius:30px;font-size:12px;font-weight:bold}
+.cardbody{padding:20px}
+.card h3{margin:0 0 8px;font-size:21px}
+.address{color:var(--muted);font-size:14px}
+.price{font-size:25px;font-weight:900;margin:17px 0 8px}
+.details{font-size:14px;color:var(--muted);margin-bottom:18px}
+.cardactions{display:flex;gap:8px;flex-wrap:wrap}
+.cardactions button{flex:1}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;margin:24px 0}
+.panel h2{margin-top:0}
+.panel p{line-height:1.6;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:#10231ed9;z-index:10;overflow:auto;padding:20px}
+.modalbox{max-width:650px;margin:30px auto;background:var(--paper);border-radius:22px;padding:27px;position:relative}
+.close{float:right;background:#e6eddf;color:var(--green);padding:8px 12px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;color:var(--ink)}
+input[type=checkbox]{width:auto}
+.question{padding:13px;background:white;border-radius:12px;margin:10px 0}
+.question label{font-weight:normal;margin:0;display:flex;align-items:center;gap:10px}
+.question input{width:auto}
+.result{background:#e8f1e2;border-radius:15px;padding:20px;margin:18px 0}
+.score{font-size:46px;font-weight:900;color:var(--green)}
+.pill{display:inline-block;background:#e7eee4;color:var(--green);border-radius:20px;padding:6px 10px;font-size:12px;margin:3px}
+.warning{background:#fff1df;padding:14px;border-radius:12px;color:#72512b;line-height:1.5}
+.good{background:#e7f1e6;padding:14px;border-radius:12px;line-height:1.5}
+footer{background:#173d35;color:#d9e6dd;padding:30px 22px;text-align:center;font-size:13px}
+.hidden{display:none}
+.admin-item{border-bottom:1px solid var(--line);padding:12px 0}
+@media(max-width:600px){header{padding:18px}.hero{padding-top:35px}.modalbox{padding:18px}}
+</style>
 </head>
 <body>
-
 <header>
-  <div class="logo">КЛЮЧ.</div>
-  <nav>
-    <a href="#objects">Квартиры</a>
-    <a href="#admin">Для риелтора</a>
-  </nav>
+ <div class="logo">КЛЮЧ<span>.</span></div>
+ <small>Недвижимость, которая подходит именно вам</small>
 </header>
-
 <section class="hero">
-  <h1>Найдите квартиру. Запишитесь на просмотр.</h1>
-  <p>Выбирайте удобное время без звонков и долгой переписки.</p>
+ <div class="eyebrow">Не просто квадратные метры</div>
+ <h1>Найдите квартиру <span>под свою жизнь.</span></h1>
+ <p>Мы поможем оценить не только цену и площадь, но и то, насколько квартира подходит вашим привычкам, планам и семье.</p>
+ <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Подобрать квартиру ↓</button>
 </section>
-
-<main>
-  <h2 class="section-title" id="objects">Подобрали для вас</h2>
-  <div class="cards" id="cards"></div>
-
-  <section class="admin" id="admin">
-    <h2>Панель риелтора</h2>
-    <p class="muted">Заявки на просмотр недвижимости</p>
-    <div id="requests">Пока заявок нет.</div>
-  </section>
+<main class="wrap">
+ <div class="toolbar" id="catalog">
+  <div><div class="eyebrow">Ваш будущий адрес</div><h2 style="margin:7px 0">Выберите свой вариант</h2></div>
+  <button class="secondary" onclick="openModal('profileModal')">✦ Настроить мой образ жизни</button>
+ </div>
+ <div class="grid" id="homes"></div>
+ <section class="panel">
+  <div class="eyebrow">Новый взгляд на выбор</div>
+  <h2>Квартира — это больше, чем стены</h2>
+  <p>КЛЮЧ помогает посмотреть на недвижимость с четырёх сторон: совместимость с вашим образом жизни, честные недостатки, инфраструктура и мнение близких.</p>
+  <div><span class="pill">✦ Совместимость</span><span class="pill">◈ Честный разбор</span><span class="pill">⌖ Окружение</span><span class="pill">♡ Семейный совет</span></div>
+ </section>
+ <section class="panel" id="admin">
+  <h2>Панель риелтора</h2>
+  <p>Заявки на просмотр, оставленные в этом браузере.</p>
+  <div id="requests">Пока заявок нет.</div>
+ </section>
 </main>
+<footer>КЛЮЧ 2.0 · Учебный демонстрационный прототип · Данные об объектах и инфраструктуре условные</footer>
 
-<div class="booking" id="booking">
-  <div class="booking-box">
-    <button class="close" onclick="closeBooking()">Закрыть</button>
-    <h2>Запись на просмотр</h2>
-    <p id="selectedObject"></p>
-    <form id="bookingForm">
-      <label>Ваше имя</label>
-      <input id="name" required placeholder="Иван">
-      <label>Телефон</label>
-      <input id="phone" required type="tel" placeholder="+7 900 000-00-00">
-      <label>Дата просмотра</label>
-      <input id="date" required type="date">
-      <label>Время</label>
-      <select id="time">
-        <option>10:00</option>
-        <option>12:00</option>
-        <option>14:00</option>
-        <option>16:00</option>
-        <option>18:00</option>
-      </select>
-      <button type="submit">Подтвердить запись</button>
-    </form>
-  </div>
+<div class="modal" id="profileModal">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal('profileModal')">Закрыть ✕</button>
+  <div class="eyebrow">Ваш образ жизни</div><h2>Что важно именно вам?</h2>
+  <p>Отметьте подходящие варианты. Мы сравним их с характеристиками квартир.</p>
+  <div id="profileQuestions"></div>
+  <button onclick="saveProfile()">Рассчитать совместимость</button>
+ </div>
+</div>
+
+<div class="modal" id="detailModal">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal('detailModal')">Закрыть ✕</button>
+  <div id="detailContent"></div>
+ </div>
+</div>
+
+<div class="modal" id="bookingModal">
+ <div class="modalbox">
+  <button class="close" onclick="closeModal('bookingModal')">Закрыть ✕</button>
+  <div class="eyebrow">Следующий шаг</div><h2>Записаться на просмотр</h2>
+  <form id="bookingForm">
+   <input type="hidden" id="homeId">
+   <label>Ваше имя</label><input id="clientName" required placeholder="Как к вам обращаться?">
+   <label>Телефон</label><input id="clientPhone" required type="tel" placeholder="+7...">
+   <label>Дата просмотра</label><input id="visitDate" required type="date">
+   <label>Удобное время</label><select id="visitTime"><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option></select>
+   <label>Комментарий</label><textarea id="clientComment" placeholder="Что важно обсудить?"></textarea>
+   <button type="submit" style="width:100%;margin-top:18px">Отправить заявку</button>
+  </form>
+ </div>
 </div>
 
 <script>
-const objects = [
-  {
-    id: 1,
-    title: "Уютная квартира в центре",
-    address: "Москва, ул. Тверская, 12",
-    price: "12 500 000 ₽",
-    rooms: "2 комнаты · 54 м²",
-    image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
-  },
-  {
-    id: 2,
-    title: "Светлая квартира с видом",
-    address: "Москва, Ленинский проспект, 45",
-    price: "9 800 000 ₽",
-    rooms: "1 комната · 42 м²",
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
-  },
-  {
-    id: 3,
-    title: "Современная семейная квартира",
-    address: "Москва, ул. Новая, 8",
-    price: "16 900 000 ₽",
-    rooms: "3 комнаты · 78 м²",
-    image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
-  }
+const homes=[
+{id:1,title:"Светлая квартира у парка",address:"ул. Зелёная, 12",price:"8 500 000 ₽",area:62,rooms:2,floor:5,transport:4,green:5,quiet:4,schools:4,shops:4,photo:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",pros:["Рядом парк и места для прогулок","Две изолированные комнаты","Много естественного света"],cons:["До центра нужно добираться транспортом","В часы пик возможен шум на улице"],questions:["Какие окна выходят на улицу?","Планируется ли ремонт подъезда?","Как обстоят дела с парковкой?"],near:["Парк — условно 5 минут","Магазины — условно 7 минут","Школа — условно 10 минут"],tags:["парк","семья","тишина"]},
+{id:2,title:"Городской ритм",address:"пр-т Центральный, 8",price:"7 200 000 ₽",area:48,rooms:1,floor:8,transport:5,green:2,quiet:2,schools:3,shops:5,photo:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900",pros:["Удобное транспортное сообщение","Магазины и кафе поблизости","Современная планировка"],cons:["Меньше зелёных зон рядом","Возможен городской шум"],questions:["Насколько слышен шум при закрытых окнах?","Есть ли место для хранения вещей?","Как работает лифт?"],near:["Остановка — условно 2 минуты","Магазины — условно 3 минуты","Кафе — условно 4 минуты"],tags:["транспорт","город","магазины"]},
+{id:3,title:"Простор для семьи",address:"ул. Семейная, 24",price:"10 100 000 ₽",area:78,rooms:3,floor:3,transport:3,green:4,quiet:5,schools:5,shops:3,photo:"https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=900",pros:["Три комнаты для разных сценариев жизни","Спокойная локация","Удобно для семейного быта"],cons:["Выше стоимость покупки","До крупных магазинов дальше"],questions:["Какие документы есть на квартиру?","Какое состояние инженерных коммуникаций?","Есть ли детские площадки во дворе?"],near:["Школа — условно 6 минут","Двор — рядом","Супермаркет — условно 12 минут"],tags:["семья","тишина","школа"]}
 ];
-
-let selected = null;
-let requests = JSON.parse(localStorage.getItem("kluchRequests") || "[]");
-
-function renderObjects() {
-  document.getElementById("cards").innerHTML = objects.map(o => `
-    <article class="card">
-      <img src="${o.image}" alt="Интерьер квартиры">
-      <div class="card-content">
-        <div class="price">${o.price}</div>
-        <h3>${o.title}</h3>
-        <p class="muted">${o.address}</p>
-        <p>${o.rooms}</p>
-        <button onclick="openBooking(${o.id})">Записаться на просмотр</button>
-      </div>
-    </article>
-  `).join("");
+const questions=[{key:"green",label:"Любите гулять в парках?"},{key:"quiet",label:"Важны тишина и спокойствие?"},{key:"transport",label:"Важно быстро добираться по городу?"},{key:"schools",label:"Нужны школы и детские учреждения рядом?"},{key:"shops",label:"Хотите магазины и кафе поблизости?"}];
+let profile=JSON.parse(localStorage.getItem("kluchProfile")||"null");
+const $=id=>document.getElementById(id);
+function openModal(id){$(id).style.display="block"}
+function closeModal(id){$(id).style.display="none"}
+function render(){
+ $("homes").innerHTML=homes.map(h=>`<article class="card"><div class="photo"><img src="${h.photo}" alt="${h.title}" onerror="this.style.display='none'"><span class="tag">${profile?score(h)+"% совпадения":"Демо-объект"}</span></div><div class="cardbody"><h3>${h.title}</h3><div class="address">${h.address}</div><div class="price">${h.price}</div><div class="details">${h.area} м² · ${h.rooms} комн. · ${h.floor} этаж</div><div class="cardactions"><button onclick="showDetails(${h.id})">Изучить квартиру</button><button class="secondary" onclick="book(${h.id})">Записаться</button></div></div></article>`).join("");
+ renderRequests();
 }
-
-function openBooking(id) {
-  selected = objects.find(o => o.id === id);
-  document.getElementById("selectedObject").textContent = selected.title;
-  document.getElementById("booking").style.display = "flex";
+function score(h){
+ if(!profile)return 0;
+ let sum=0;questions.forEach(q=>{if(profile[q.key])sum+=h[q.key]});
+ return Math.round(sum/(questions.length*5)*100);
 }
-
-function closeBooking() {
-  document.getElementById("booking").style.display = "none";
+function showDetails(id){
+ const h=homes.find(x=>x.id===id);
+ $("detailContent").innerHTML=`<div class="eyebrow">Карточка объекта</div><h2>${h.title}</h2><div class="price">${h.price}</div><p>${h.address} · ${h.area} м² · ${h.rooms} комнаты</p>${profile?`<div class="result"><div class="score">${score(h)}%</div><b>Совместимость с вашим образом жизни</b><p>Оценка рассчитана по выбранным вами предпочтениям и условным характеристикам объекта.</p></div>`:"<p>Заполните анкету образа жизни, чтобы увидеть совместимость.</p>"}<h3>Что может понравиться</h3><div class="good">${h.pros.map(x=>"✓ "+x).join("<br>")}</div><h3>О чём стоит подумать</h3><div class="warning">${h.cons.map(x=>"! "+x).join("<br>")}</div><h3>Что находится рядом</h3><p>${h.near.map(x=>"⌖ "+x).join("<br>")}</p><small>Инфраструктура указана условно для демонстрации. Проверьте фактические расстояния самостоятельно.</small><h3>Спросите на просмотре</h3><ul>${h.questions.map(x=>"<li>"+x+"</li>").join("")}</ul><h3>Семейный совет</h3><p>Пусть каждый участник семьи оценит квартиру по шкале от 1 до 5.</p><div id="votes">${["Я","Участник семьи 1","Участник семьи 2"].map((n,i)=>`<label>${n}<select id="vote${i}"><option value="5">5 — отлично</option><option value="4">4 — хорошо</option><option value="3">3 — нейтрально</option><option value="2">2 — есть сомнения</option><option value="1">1 — не подходит</option></select></label>`).join("")}</div><button class="secondary" onclick="familyVote(${h.id})">Подвести семейный итог</button><div id="voteResult"></div><button style="width:100%;margin-top:16px" onclick="closeModal('detailModal');book(${h.id})">Записаться на просмотр</button>`;
+ openModal("detailModal");
 }
-
-document.getElementById("date").min = new Date().toISOString().split("T")[0];
-
-document.getElementById("bookingForm").addEventListener("submit", e => {
-  e.preventDefault();
-
-  const request = {
-    id: Date.now(),
-    object: selected.title,
-    name: document.getElementById("name").value,
-    phone: document.getElementById("phone").value,
-    date: document.getElementById("date").value,
-    time: document.getElementById("time").value,
-    status: "Новая заявка"
-  };
-
-  requests.push(request);
-  localStorage.setItem("kluchRequests", JSON.stringify(requests));
-
-  alert("Вы записаны на просмотр! Заявка принята.");
-  e.target.reset();
-  closeBooking();
-  renderRequests();
+function familyVote(id){
+ const vals=[0,1,2].map(i=>Number($("vote"+i).value));
+ const avg=(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1);
+ $("voteResult").innerHTML=`<div class="result"><b>Средняя семейная оценка: ${avg} из 5</b><p>${avg>=4?"Похоже, вариант нравится большинству!":avg>=3?"Есть темы, которые стоит обсудить вместе.":"Перед решением важно обсудить сомнения."}</p></div>`;
+}
+function renderProfile(){
+ $("profileQuestions").innerHTML=questions.map(q=>`<div class="question"><label><input type="checkbox" id="pref_${q.key}" ${profile&&profile[q.key]?"checked":""}> ${q.label}</label></div>`).join("");
+}
+function saveProfile(){
+ const selected={};questions.forEach(q=>selected[q.key]=$("pref_"+q.key).checked);
+ if(!Object.values(selected).some(Boolean)){alert("Выберите хотя бы один важный для вас пункт.");return}
+ profile=selected;localStorage.setItem("kluchProfile",JSON.stringify(profile));closeModal("profileModal");render();
+ alert("Ваши предпочтения сохранены. Теперь в карточках видна совместимость!");
+}
+function book(id){
+ $("homeId").value=id;$("bookingForm").reset();$("homeId").value=id;
+ $("visitDate").min=new Date().toISOString().slice(0,10);openModal("bookingModal");
+}
+$("bookingForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const h=homes.find(x=>x.id===Number($("homeId").value));
+ const arr=JSON.parse(localStorage.getItem("kluchRequests")||"[]");
+ arr.push({id:Date.now(),home:h.title,name:$("clientName").value,phone:$("clientPhone").value,date:$("visitDate").value,time:$("visitTime").value,comment:$("clientComment").value});
+ localStorage.setItem("kluchRequests",JSON.stringify(arr));
+ closeModal("bookingModal");renderRequests();alert("Заявка сохранена! Риелтор увидит её в панели этого браузера.");
 });
-
-function renderRequests() {
-  const el = document.getElementById("requests");
-  if (!requests.length) {
-    el.textContent = "Пока заявок нет.";
-    return;
-  }
-
-  el.innerHTML = requests.map(r => `
-    <div class="request">
-      <strong>${r.object}</strong><br>
-      Клиент: ${r.name}<br>
-      Телефон: ${r.phone}<br>
-      Дата: ${r.date}, ${r.time}<br>
-      Статус: ${r.status}
-    </div>
-  `).join("");
+function renderRequests(){
+ const arr=JSON.parse(localStorage.getItem("kluchRequests")||"[]");
+ $("requests").innerHTML=arr.length?arr.slice().reverse().map(r=>`<div class="admin-item"><b>${r.name}</b> · ${r.phone}<br>${r.home}<br>Просмотр: ${r.date} в ${r.time}<br>${r.comment||""}</div>`).join(""):"Пока заявок нет.";
 }
-
-renderObjects();
-renderRequests();
+renderProfile();render();
 </script>
-<footer>КЛЮЧ. — сервис удобного просмотра недвижимости</footer>
 </body>
 </html>
