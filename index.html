@@ -140,8 +140,19 @@ function render(){
 }
 function score(h){
  if(!profile)return 0;
- let sum=0;questions.forEach(q=>{if(profile[q.key])sum+=h[q.key]});
- return Math.round(sum/(questions.length*5)*100);
+
+ const selected=questions.filter(q=>profile[q.key]);
+
+ if(selected.length===0)return 0;
+
+ let sum=0;
+ selected.forEach(q=>{
+   sum+=h[q.key];
+ });
+
+ const maxScore=selected.length*5;
+
+ return Math.round((sum/maxScore)*100);
 }
 function showDetails(id){
  const h=homes.find(x=>x.id===id);
